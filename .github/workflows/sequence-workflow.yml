@@ -1,9 +1,9 @@
 name: Sequence workflow
 on: 
-workflow_run: 
-  workflow: [first workflow]
-  types:
-    -completed 
+  workflow_run: 
+    workflows: [Validate file]
+    types:
+      - completed 
 
 jobs:
   validate-html:
