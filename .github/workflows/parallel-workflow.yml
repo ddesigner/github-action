@@ -1,4 +1,4 @@
-name: Sequence workflow
+name: parallel workflow
 on: workflow_dispatch 
 jobs:
   validate-html:

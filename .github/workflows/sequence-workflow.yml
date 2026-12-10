@@ -1,0 +1,39 @@
+name: Sequence workflow
+on: 
+workflow_run: 
+  workflow: [first workflow]
+  types:
+    -completed 
+
+jobs:
+  validate-html:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: checkout repository code
+      uses: actions/checkout@v4
+
+    - name: validate HTML file
+      run: test -f index.html
+    
+  validate-js:
+    runs-on: ubuntu-latest  
+    steps:
+    - name: checkout repository code
+      uses: actions/checkout@v4 
+
+    - name: validate JS file
+      run: test -f script.js
+
+  validate-code:
+    needs: [validate-html, validate-js]
+    runs-on: ubuntu-latest  
+    steps:
+    - name: checkout repository code
+      uses: actions/checkout@v4 
+
+    - name: validate JS code file
+      run: node --check script.js
+
+    - name: validate HTML file
+      run: npx htmlhint index.html
