@@ -2,14 +2,14 @@ name: Validate file
 on: push
 jobs:
   validate-file:
-    runs-on: Ubantu-latest
+    runs-on: ubuntu-latest
 
     steps:
     - name: checkout repository code
-      uses: action/checkout@v4
+      uses: actions/checkout@v4
 
     - name: validate HTML file
-      uses: test -f index.html
+      run: test -f index.html
     
     - name: validate JS file
-      uses: node --check script.js
+      run: node --check script.js
