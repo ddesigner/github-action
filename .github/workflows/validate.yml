@@ -2,7 +2,7 @@ name: Validate file
 on: push
 jobs:
   validate-file:
-    run-on: Ubantu-latest
+    runs-on: Ubantu-latest
 
     steps:
     - name: checkout repository code
