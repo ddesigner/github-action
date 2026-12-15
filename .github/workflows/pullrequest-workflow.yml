@@ -1,7 +1,7 @@
 name: Pull Request Workflow
 on:
   push:
-    branches: [main, dev, qa]
+    branches: [main, dev, qa, feature/*]
   pull_request:
     branches: [main, dev, qa]
 
@@ -17,8 +17,8 @@ jobs:
         with:
           node-version: 20
 
-      - name: Validate HTML file
-        run: test -f index.html
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Validate JavaScript files
-        run: node --check script.js && node --check test.js
+      - name: Run linting
+        run: npm run lint
