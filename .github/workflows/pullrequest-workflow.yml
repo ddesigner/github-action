@@ -17,8 +17,8 @@ jobs:
         with:
           node-version: 20
 
-      - name: Validate HTML file
-        run: test -f index.html
+      - name: install dependencies
+        run: npm ci 
 
-      - name: Validate JavaScript files
-        run: node --check script.js && node --check test.js
+      - name: Run linting
+        run: npm run lint 
