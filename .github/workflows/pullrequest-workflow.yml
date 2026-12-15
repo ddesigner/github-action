@@ -1,0 +1,22 @@
+name: Pull Request Workflow
+on:
+  push:
+    branches: [main, dev, qa]
+  pull_request:
+    branches: [main, dev, qa]
+  
+  job:
+    build:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Checkout code
+          uses: actions/checkout@v4
+
+        - name: Set up Node.js
+          uses: actions/setup-node@v3 
+          
+        - name: install dependencies
+          run: npm install
+        
+        - name: Run linting
+          run: npm run lint 
