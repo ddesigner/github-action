@@ -1,0 +1,24 @@
+name: Pull Request Workflow
+on:
+  push:
+    branches: [main, dev, qa]
+  pull_request:
+    branches: [main, dev, qa]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate HTML file
+        run: test -f index.html
+
+      - name: Validate JavaScript files
+        run: node --check script.js && node --check test.js
